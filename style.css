@@ -1,0 +1,345 @@
+/* ================= ESTILOS GERAIS ================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #111111;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Container do Fundo com Blur Dinâmico */
+#bg-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at center, #222 0%, #000 100%);
+    transition: filter 1s ease;
+    z-index: 0;
+}
+
+/* Cabeçalho com a Logo */
+header {
+    position: absolute; /* Fixa no topo */
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30; /* Aumentado para sempre ficar acima de tudo */
+}
+
+header img {
+    max-width: 200px;
+    height: auto;
+}
+
+/* ================= TELA INICIAL (PORQUINHO) ================= */
+#initial-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 5;
+    min-height: 100vh; /* Permite rolar se necessário */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 40px; /* Padding top protege o espaço da logo */
+    transition: opacity 0.5s ease 1s, visibility 0s linear 1.5s; 
+}
+
+#initial-screen h1 {
+    font-size: 2rem;
+    max-width: 800px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+#initial-screen h1 span {
+    color: #00ff00;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.arrow-down {
+    font-size: 3rem;
+    color: #00ff00;
+    margin-bottom: 30px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+/* O Porquinho */
+.piggy-bank {
+    width: 150px;
+    height: 150px;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.piggy-bank:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px rgba(0, 255, 0, 0.8));
+}
+
+@keyframes growAndBreak {
+    0% { transform: scale(1); }
+    50% { transform: scale(2) rotate(10deg); filter: drop-shadow(0 0 50px rgba(0, 255, 0, 1)); }
+    80% { transform: scale(2.2) rotate(-10deg); opacity: 1; }
+    100% { transform: scale(3) rotate(0deg); opacity: 0; }
+}
+
+/* ================= TELA REVELADA (MOEDA 3D E TEXTO) ================= */
+#reveal-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh; /* Permite rolagem no mobile se o conteúdo for muito grande */
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Evita cortar o topo ao centralizar */
+    padding: 140px 10% 60px; /* Garante que nunca encoste na logo (top 140px) */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease 1s;
+    overflow-y: auto; /* Adiciona barra de rolagem se necessário */
+}
+
+.reveal-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto 0; /* Centraliza verticalmente respeitando os limites da tela */
+}
+
+/* Lógica da Moeda 3D em CSS Puro */
+.coin-container {
+    perspective: 1000px; 
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+}
+
+.coin-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d; 
+    animation: spinCoin3D 3s linear infinite;
+}
+
+.coin-face {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden; 
+    border-radius: 50%;
+}
+
+.coin-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+}
+
+.coin-back {
+    transform: rotateY(180deg);
+}
+
+@keyframes spinCoin3D {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+}
+
+/* Texto Animado via CSS */
+.text-container {
+    flex-grow: 1;
+    max-width: 600px;
+}
+
+.text-line {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.highlight-text {
+    font-size: 2.2rem !important;
+    font-weight: 900;
+    color: #00ff00;
+    margin-bottom: 20px !important;
+}
+
+@keyframes fadeInUp {
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* ================= BOTÃO ================= */
+#action-button-container {
+    margin-top: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+button {
+    --glow-color: rgb(0, 255, 0);
+    --glow-spread-color: rgba(0, 255, 0, 0.5);
+    --enhanced-glow-color: rgb(150, 255, 150);
+    --btn-color: rgb(0, 60, 0);
+
+    border: .25em solid var(--glow-color);
+    padding: 1em 3em;
+    color: var(--glow-color);
+    font-size: 15px;
+    font-weight: bold;
+    background-color: var(--btn-color);
+    border-radius: 1em;
+    outline: none;
+    box-shadow: 0 0 1em .25em var(--glow-color),
+                0 0 4em 1em var(--glow-spread-color),
+                inset 0 0 .75em .25em var(--glow-color);
+    text-shadow: 0 0 .5em var(--glow-color);
+    position: relative;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+button::after {
+    pointer-events: none;
+    content: "";
+    position: absolute;
+    top: 120%;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: var(--glow-spread-color);
+    filter: blur(2em);
+    opacity: .7;
+    transform: perspective(1.5em) rotateX(35deg) scale(1, .6);
+}
+
+button:hover {
+    color: var(--btn-color);
+    background-color: var(--glow-color);
+    box-shadow: 0 0 1em .25em var(--glow-color),
+                0 0 4em 2em var(--glow-spread-color),
+                inset 0 0 .75em .25em var(--glow-color);
+}
+
+button:active {
+    box-shadow: 0 0 0.6em .25em var(--glow-color),
+                0 0 2.5em 2em var(--glow-spread-color),
+                inset 0 0 .5em .25em var(--glow-color);
+}
+
+/* ================= RESPONSIVIDADE (MOBILE) ================= */
+@media (max-width: 768px) {
+    header img {
+        max-width: 160px; /* Reduz a logo um pouco */
+    }
+
+    #reveal-screen {
+        padding: 120px 5% 40px; /* Ajusta o espaçamento nas laterais para telas menores */
+    }
+
+    .reveal-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px; /* Diminui a distância entre a moeda e o texto */
+    }
+    
+    #initial-screen h1 {
+        font-size: 1.5rem;
+    }
+    
+    .coin-container {
+        width: 100px; /* Diminui a moeda para caber na tela sem empurrar tudo */
+        height: 100px;
+    }
+
+    .highlight-text {
+        font-size: 1.8rem !important; /* Ajusta o título verde para o mobile */
+        margin-bottom: 10px !important;
+    }
+
+    .text-line {
+        font-size: 1rem; /* Reduz o texto para otimizar espaço */
+        margin-bottom: 10px;
+    }
+
+    #action-button-container {
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 0.8em 2em; /* Deixa o botão mais compacto */
+        font-size: 14px;
+    }
+}
+
+/* ================= LÓGICA DE AÇÃO DO CHECKBOX ================= */
+
+#break-piggy:checked ~ main #initial-screen .piggy-bank {
+    animation: growAndBreak 1s forwards;
+    pointer-events: none;
+}
+
+#break-piggy:checked ~ #bg-wrapper {
+    filter: blur(15px);
+}
+
+#break-piggy:checked ~ main #initial-screen {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#break-piggy:checked ~ main #reveal-screen {
+    opacity: 1;
+    visibility: visible;
+}
+
+#break-piggy:checked ~ main #reveal-screen .text-line:nth-child(1) {
+    animation: fadeInUp 0.5s forwards 1.2s;
+}
+#break-piggy:checked ~ main #reveal-screen .text-line:nth-child(2) {
+    animation: fadeInUp 0.5s forwards 1.7s;
+}
+#break-piggy:checked ~ main #reveal-screen .text-line:nth-child(3) {
+    animation: fadeInUp 0.5s forwards 2.2s;
+}
+#break-piggy:checked ~ main #reveal-screen .text-line:nth-child(4) {
+    animation: fadeInUp 0.5s forwards 2.7s;
+}
+
+#break-piggy:checked ~ main #reveal-screen #action-button-container {
+    animation: fadeInUp 0.5s forwards 3.3s;
+}
